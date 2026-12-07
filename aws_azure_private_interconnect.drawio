@@ -1,0 +1,124 @@
+<mxfile host="app.diagrams.net" agent="ChatGPT">
+  <diagram id="aws-azure-interconnect" name="AWS-Azure Interconnect">
+    <mxGraphModel dx="1683" dy="1080" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1700" pageHeight="1080" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#102A43;strokeColor=#102A43;fontColor=#FFFFFF;fontSize=25;align=left;verticalAlign=middle;spacingLeft=24;" value="&lt;b&gt;AWS ↔ AZURE PRIVATE INTERCONNECT&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:15px;font-weight:normal&#39;&gt;Reference topology based on the supplied exercise diagram&lt;/font&gt;" vertex="1">
+          <mxGeometry height="70" width="1630" x="35" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="awscloud" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;fillOpacity=100;strokeColor=#232F3E;strokeWidth=2;fontColor=#232F3E;fontSize=18;verticalAlign=top;align=left;spacingTop=14;spacingLeft=18;" value="&lt;b&gt;AWS CLOUD&lt;/b&gt;" vertex="1">
+          <mxGeometry height="700" width="785" x="35" y="115" as="geometry" />
+        </mxCell>
+        <mxCell id="azurecloud" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5FAFF;strokeColor=#0078D4;strokeWidth=2;fontColor=#0078D4;fontSize=18;verticalAlign=top;align=left;spacingTop=14;spacingLeft=18;" value="&lt;b&gt;MICROSOFT AZURE&lt;/b&gt;" vertex="1">
+          <mxGeometry height="700" width="785" x="880" y="115" as="geometry" />
+        </mxCell>
+        <mxCell id="awsregion" parent="1" style="rounded=1;dashed=1;dashPattern=8 5;whiteSpace=wrap;html=1;fillColor=#FFFFFF;fillOpacity=35;strokeColor=#00A4A6;strokeWidth=2;fontColor=#147EBA;fontSize=16;verticalAlign=top;align=left;spacingTop=12;spacingLeft=16;" value="&lt;b&gt;Region: N. Virginia (us-east-1)&lt;/b&gt;" vertex="1">
+          <mxGeometry height="620" width="735" x="60" y="165" as="geometry" />
+        </mxCell>
+        <mxCell id="vpc" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FBF8FF;fillOpacity=35;strokeColor=#8C4FFF;strokeWidth=2;fontColor=#5B35A5;fontSize=16;verticalAlign=top;align=left;spacingTop=12;spacingLeft=15;" value="&lt;b&gt;Amazon VPC&lt;/b&gt;&lt;br&gt;10.10.0.0/16" vertex="1">
+          <mxGeometry height="485" width="630" x="105" y="235" as="geometry" />
+        </mxCell>
+        <mxCell id="rt" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7E6;strokeColor=#E5A000;strokeWidth=1.5;fontColor=#624500;fontSize=13;align=center;verticalAlign=middle;" value="&lt;b&gt;Route Table&lt;/b&gt;&lt;br&gt;Routes to remote Azure prefix via VGW" vertex="1">
+          <mxGeometry height="70" width="250" x="135" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="awssubnet" parent="1" style="rounded=1;dashed=1;dashPattern=6 4;whiteSpace=wrap;html=1;fillColor=#E9F8F7;fillOpacity=45;strokeColor=#009688;strokeWidth=2;fontColor=#08776F;fontSize=14;verticalAlign=top;align=left;spacingTop=10;spacingLeft=12;" value="&lt;b&gt;Workload Subnet&lt;/b&gt;&lt;br&gt;10.10.0.0/24" vertex="1">
+          <mxGeometry height="260" width="300" x="145" y="405" as="geometry" />
+        </mxCell>
+        <mxCell id="ec2" parent="1" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#D05C17;gradientColor=#F78E04;gradientDirection=north;strokeColor=#FFFFFF;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=13;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ec2;" value="&lt;b&gt;Amazon EC2&lt;/b&gt;&lt;br&gt;Workload instance" vertex="1">
+          <mxGeometry height="115" width="120" x="220" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="vgw" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1EAFE;strokeColor=#8C4FFF;strokeWidth=2;fontColor=#512DA8;fontSize=14;align=center;verticalAlign=middle;" value="&lt;b&gt;Virtual Private&lt;/b&gt;&lt;br&gt;&lt;b&gt;Gateway (VGW)&lt;/b&gt;" vertex="1">
+          <mxGeometry height="95" width="120" x="465" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="dxgw" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1EAFE;strokeColor=#8C4FFF;strokeWidth=2;fontColor=#512DA8;fontSize=14;align=center;verticalAlign=middle;" value="&lt;b&gt;AWS Direct Connect&lt;/b&gt;&lt;br&gt;Gateway" vertex="1">
+          <mxGeometry height="95" width="145" x="610" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="awsinter" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#5B35A5;strokeColor=#452080;strokeWidth=2;fontColor=#FFFFFF;fontSize=15;align=center;verticalAlign=middle;" value="&lt;b&gt;AWS Interconnect&lt;/b&gt;&lt;br&gt;Multicloud" vertex="1">
+          <mxGeometry height="90" width="145" x="630" y="545" as="geometry" />
+        </mxCell>
+        <mxCell id="azregion" parent="1" style="rounded=1;dashed=1;dashPattern=8 5;whiteSpace=wrap;html=1;fillColor=#FFFFFF;fillOpacity=35;strokeColor=#0078D4;strokeWidth=2;fontColor=#0078D4;fontSize=16;verticalAlign=top;align=left;spacingTop=12;spacingLeft=16;" value="&lt;b&gt;Region: East US&lt;/b&gt;" vertex="1">
+          <mxGeometry height="620" width="735" x="905" y="165" as="geometry" />
+        </mxCell>
+        <mxCell id="vnet" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4FAFF;fillOpacity=45;strokeColor=#0078D4;strokeWidth=2;fontColor=#005A9E;fontSize=16;verticalAlign=top;align=left;spacingTop=12;spacingLeft=15;" value="&lt;b&gt;Azure Virtual Network (VNet)&lt;/b&gt;&lt;br&gt;10.20.0.0/16" vertex="1">
+          <mxGeometry height="485" width="630" x="950" y="235" as="geometry" />
+        </mxCell>
+        <mxCell id="azgwsub" parent="1" style="rounded=1;dashed=1;dashPattern=6 4;whiteSpace=wrap;html=1;fillColor=#EAF5FF;fillOpacity=55;strokeColor=#49A5E8;strokeWidth=2;fontColor=#005A9E;fontSize=14;verticalAlign=top;align=left;spacingTop=10;spacingLeft=12;" value="&lt;b&gt;Gateway Subnet&lt;/b&gt;&lt;br&gt;10.20.255.0/27" vertex="1">
+          <mxGeometry height="300" width="250" x="980" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="azworksub" parent="1" style="rounded=1;dashed=1;dashPattern=6 4;whiteSpace=wrap;html=1;fillColor=#EAF5FF;fillOpacity=55;strokeColor=#49A5E8;strokeWidth=2;fontColor=#005A9E;fontSize=14;verticalAlign=top;align=left;spacingTop=10;spacingLeft=12;" value="&lt;b&gt;Workload Subnet&lt;/b&gt;&lt;br&gt;10.20.0.0/24" vertex="1">
+          <mxGeometry height="300" width="280" x="1260" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="expressgw" parent="1" style="shape=image;image=img/lib/azure2/networking/VPN_Gateways.svg;aspect=fixed;html=1;verticalLabelPosition=bottom;verticalAlign=top;align=center;fontSize=13;fontColor=#005A9E;" value="&lt;b&gt;ExpressRoute&lt;/b&gt;&lt;br&gt;Virtual Network Gateway" vertex="1">
+          <mxGeometry height="135" width="150" x="1030" y="425" as="geometry" />
+        </mxCell>
+        <mxCell id="azvm" parent="1" style="shape=image;image=img/lib/azure2/compute/Virtual_Machine.svg;aspect=fixed;html=1;verticalLabelPosition=bottom;verticalAlign=top;align=center;fontSize=13;fontColor=#005A9E;" value="&lt;b&gt;Azure Virtual Machine&lt;/b&gt;&lt;br&gt;Workload" vertex="1">
+          <mxGeometry height="135" width="145" x="1325" y="425" as="geometry" />
+        </mxCell>
+        <mxCell id="azmulti" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0078D4;strokeColor=#005A9E;strokeWidth=2;fontColor=#FFFFFF;fontSize=14;align=center;verticalAlign=middle;" value="&lt;b&gt;Azure Multicloud&lt;/b&gt;&lt;br&gt;Interconnect" vertex="1">
+          <mxGeometry height="100" width="115" x="895" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="erconn" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E6F4FF;strokeColor=#0078D4;strokeWidth=2;fontColor=#005A9E;fontSize=13;align=center;verticalAlign=middle;" value="&lt;b&gt;ExpressRoute&lt;/b&gt;&lt;br&gt;Connection" vertex="1">
+          <mxGeometry height="75" width="115" x="900" y="545" as="geometry" />
+        </mxCell>
+        <mxCell id="corridor" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF2F8;strokeColor=#607D8B;strokeWidth=1.5;fontColor=#29434E;fontSize=14;align=center;verticalAlign=middle;" value="&lt;b&gt;PRIVATE MULTICLOUD CONNECTIVITY&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:12px;font-weight:normal&#39;&gt;Provider interconnect / private transport path&lt;/font&gt;" vertex="1">
+          <mxGeometry height="95" width="190" x="755" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="aws_to_azure" edge="1" parent="1" source="awsinter" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0B84D8;strokeWidth=5;endArrow=classic;endFill=1;fontSize=13;fontStyle=1;fontColor=#0B84D8;labelBackgroundColor=#FFFFFF;startArrow=classic;startFill=1;flowAnimation=1;labelPlacement=auto;" target="azmulti" value="Private connectivity">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ec2_to_vgw" edge="1" parent="1" source="ec2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#E59A00;strokeWidth=3;endArrow=classic;endFill=1;fontSize=13;fontStyle=1;fontColor=#E59A00;labelBackgroundColor=#FFFFFF;flowAnimation=1;labelPlacement=auto;" target="vgw" value="AWS route">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="vgw_to_dx" edge="1" parent="1" source="vgw" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8C4FFF;strokeWidth=3;endArrow=classic;endFill=1;fontSize=13;fontStyle=1;fontColor=#8C4FFF;labelBackgroundColor=#FFFFFF;flowAnimation=1;labelPlacement=auto;" target="dxgw" value="Gateway association">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dx_to_inter" edge="1" parent="1" source="dxgw" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8C4FFF;strokeWidth=3;endArrow=classic;endFill=1;fontSize=13;fontStyle=1;fontColor=#8C4FFF;labelBackgroundColor=#FFFFFF;flowAnimation=1;labelPlacement=auto;" target="awsinter" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="azmulti_er" edge="1" parent="1" source="azmulti" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0078D4;strokeWidth=3;endArrow=classic;endFill=1;fontSize=13;fontStyle=1;fontColor=#0078D4;labelBackgroundColor=#FFFFFF;flowAnimation=1;labelPlacement=auto;" target="erconn" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="er_to_gateway" edge="1" parent="1" source="erconn" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0078D4;strokeWidth=3;endArrow=classic;endFill=1;fontSize=13;fontStyle=1;fontColor=#0078D4;labelBackgroundColor=#FFFFFF;flowAnimation=1;labelPlacement=auto;" target="expressgw" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="gateway_vm" edge="1" parent="1" source="expressgw" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0078D4;strokeWidth=3;endArrow=classic;endFill=1;fontSize=13;fontStyle=1;fontColor=#0078D4;labelBackgroundColor=#FFFFFF;flowAnimation=1;labelPlacement=auto;" target="azvm" value="Azure VNet routing">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="step0" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E59A00;strokeColor=#E59A00;fontColor=#FFFFFF;fontSize=11;align=center;verticalAlign=middle;" value="&lt;b&gt;1  AWS VPC / route table&lt;/b&gt;" vertex="1">
+          <mxGeometry height="28" width="220" x="110" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="step1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#8C4FFF;strokeColor=#8C4FFF;fontColor=#FFFFFF;fontSize=11;align=center;verticalAlign=middle;" value="&lt;b&gt;2  VGW&lt;/b&gt;" vertex="1">
+          <mxGeometry height="28" width="190" x="470" y="365" as="geometry" />
+        </mxCell>
+        <mxCell id="step2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#8C4FFF;strokeColor=#8C4FFF;fontColor=#FFFFFF;fontSize=11;align=center;verticalAlign=middle;" value="&lt;b&gt;3  Direct Connect Gateway&lt;/b&gt;" vertex="1">
+          <mxGeometry height="28" width="190" x="600" y="365" as="geometry" />
+        </mxCell>
+        <mxCell id="step3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#5B35A5;strokeColor=#5B35A5;fontColor=#FFFFFF;fontSize=11;align=center;verticalAlign=middle;" value="&lt;b&gt;4  AWS Interconnect&lt;/b&gt;" vertex="1">
+          <mxGeometry height="28" width="190" x="640" y="650" as="geometry" />
+        </mxCell>
+        <mxCell id="step4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0B84D8;strokeColor=#0B84D8;fontColor=#FFFFFF;fontSize=11;align=center;verticalAlign=middle;" value="&lt;b&gt;5  Multicloud private link&lt;/b&gt;" vertex="1">
+          <mxGeometry height="28" width="190" x="790" y="365" as="geometry" />
+        </mxCell>
+        <mxCell id="step5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0078D4;strokeColor=#0078D4;fontColor=#FFFFFF;fontSize=11;align=center;verticalAlign=middle;" value="&lt;b&gt;6  Azure Multicloud Interconnect&lt;/b&gt;" vertex="1">
+          <mxGeometry height="28" width="190" x="880" y="355" as="geometry" />
+        </mxCell>
+        <mxCell id="step6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0078D4;strokeColor=#0078D4;fontColor=#FFFFFF;fontSize=11;align=center;verticalAlign=middle;" value="&lt;b&gt;7  ExpressRoute gateway&lt;/b&gt;" vertex="1">
+          <mxGeometry height="28" width="190" x="1025" y="585" as="geometry" />
+        </mxCell>
+        <mxCell id="step7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0078D4;strokeColor=#0078D4;fontColor=#FFFFFF;fontSize=11;align=center;verticalAlign=middle;" value="&lt;b&gt;8  Azure workload subnet / VM&lt;/b&gt;" vertex="1">
+          <mxGeometry height="28" width="220" x="1280" y="650" as="geometry" />
+        </mxCell>
+        <mxCell id="notes" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;strokeWidth=1.5;fontColor=#243B53;fontSize=13;align=left;verticalAlign=top;spacing=14;" value="&lt;b&gt;HOW THE CONNECTION WORKS&lt;/b&gt;&lt;br&gt;1. The AWS workload (10.10.0.0/24) sends traffic using its VPC route table toward the Virtual Private Gateway.&lt;br&gt;2. The Virtual Private Gateway is associated with the AWS Direct Connect Gateway, which provides the AWS-side routing attachment for the private interconnect.&lt;br&gt;3. The AWS Interconnect Multicloud service links to Azure Multicloud Interconnect over the private transport path shown.&lt;br&gt;4. On Azure, the ExpressRoute connection terminates through the ExpressRoute virtual network gateway in the dedicated GatewaySubnet (10.20.255.0/27).&lt;br&gt;5. Azure VNet routes deliver permitted traffic to the workload subnet (10.20.0.0/24) and the virtual machine. Return traffic follows the reverse route, subject to route tables, BGP advertisements, and security controls." vertex="1">
+          <mxGeometry height="195" width="1070" x="35" y="840" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#CBD5E1;strokeWidth=1.5;fontColor=#243B53;fontSize=13;align=left;verticalAlign=top;spacing=14;" value="&lt;b&gt;ARROW / DESIGN LEGEND&lt;/b&gt;&lt;br&gt;&lt;font color=&#39;#0B84D8&#39;&gt;━━━&lt;/font&gt; Private interconnect / cross-cloud transport&lt;br&gt;&lt;font color=&#39;#8C4FFF&#39;&gt;━━━&lt;/font&gt; AWS gateway path&lt;br&gt;&lt;font color=&#39;#0078D4&#39;&gt;━━━&lt;/font&gt; Azure ExpressRoute path&lt;br&gt;&lt;font color=&#39;#E59A00&#39;&gt;━━━&lt;/font&gt; Workload route path&lt;br&gt;&lt;br&gt;&lt;b&gt;Address spaces&lt;/b&gt;&lt;br&gt;AWS VPC: 10.10.0.0/16&lt;br&gt;Azure VNet: 10.20.0.0/16&lt;br&gt;&lt;br&gt;&lt;font style=&#39;font-size:10px&#39;&gt;Conceptual reference diagram. Confirm service availability, product naming, routing/BGP design and exact provider attachment model before implementation.&lt;/font&gt;" vertex="1">
+          <mxGeometry height="195" width="535" x="1130" y="840" as="geometry" />
+        </mxCell>
+        <mxCell id="footer" parent="1" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#64748B;fontSize=10;align=right;verticalAlign=middle;" value="Architecture view • Not a deployment runbook • Validate CIDRs, BGP, route propagation, security groups/NSGs and provider prerequisites before production use" vertex="1">
+          <mxGeometry height="24" width="1630" x="35" y="1045" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
