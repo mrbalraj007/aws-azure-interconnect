@@ -1,0 +1,128 @@
+# AWS <-> Azure private connectivity lab (Terraform)
+
+```
+aws/    VPC, IGW, subnet, route table, VPG, Direct Connect gateway, EC2
+azure/  RG, VNet, subnets, VM, NSG, ExpressRoute gateway, gateway connection
+```
+
+## What is and isn't in Terraform
+
+Terraform covers everything except the Interconnect handshake itself:
+
+| Step | Tool |
+|---|---|
+| AWS network, DX gateway, EC2 | Terraform (`aws/`) |
+| Azure network, VM, ExpressRoute gateway | Terraform (`azure/`) |
+| AWS Interconnect-multicloud connection (activation key) | AWS console |
+| Azure Multicloud Interconnect circuit (redeem key) | Azure portal |
+| Gateway-to-circuit connection | Terraform (`azure/`, optional variable) |
+
+I could not confirm a native Terraform resource for the two Interconnect objects
+(AWS has CloudFormation support; the Terraform registry docs I found don't list one),
+so those two steps are manual. Re-check the provider changelogs before automating them.
+
+## Prerequisites
+
+- Terraform >= 1.5, Azure CLI, AWS CLI
+- An SSH key: `ssh-keygen -t ed25519`
+- AWS credentials configured (`aws configure` or `aws sso login`) and permission to create the above
+
+## 1. Sign in to Azure with the CLI
+
+```bash
+# Install: winget install Microsoft.AzureCLI   |  brew install azure-cli  |  see learn.microsoft.com/cli/azure/install-azure-cli
+az login                                   # opens a browser; use --use-device-code on a headless box
+az account list --output table             # find the subscription you want
+az account set --subscription "<name-or-id>"
+az account show --query "{name:name, id:id, tenant:tenantId}" -o table
+```
+
+Terraform's azurerm 4.x needs the subscription ID. Export it for the session:
+
+```bash
+# bash / zsh
+export ARM_SUBSCRIPTION_ID=$(az account show --query id -o tsv)
+```
+```powershell
+# PowerShell
+$env:ARM_SUBSCRIPTION_ID = (az account show --query id -o tsv)
+```
+
+Check the VM size exists in your zone (otherwise change `vm_size`):
+
+```bash
+az vm list-skus --location eastus --size Standard_D2alds_v7 --zone -o table
+```
+
+## 2. Deploy AWS
+
+```bash
+cd aws
+cp terraform.tfvars.example terraform.tfvars   # edit allowed_ssh_cidr
+terraform init
+terraform plan -out tfplan
+terraform apply tfplan
+```
+
+Note the `dx_gateway_id` and `ec2_private_ip` outputs. The DX gateway association can take several minutes.
+
+## 3. Deploy Azure (start this early, the gateway takes 30-45 min)
+
+```bash
+cd ../azure
+cp terraform.tfvars.example terraform.tfvars   # edit allowed_ssh_cidr
+terraform init
+terraform plan -out tfplan
+terraform apply tfplan
+```
+
+## 4. AWS: create the Interconnect (console)
+
+Direct Connect -> AWS Interconnect-Multicloud -> Create -> Microsoft Azure.
+Region `us-east-1`, Azure region East US, 1 Gbps, DX gateway `AWS-Azure-DGW`,
+your Azure subscription ID. Save the activation key.
+
+## 5. Azure: create the circuit and redeem the key (portal)
+
+Hybrid Connectivity -> Multicloud Interconnect -> Create, resource group `AzureResourceGroup`,
+circuit `Azure-AWS-Interconnect-Circuit`, provider AWS, 1 Gbps, then redeem the key.
+Do one activation-key flow from start to finish before starting any other.
+
+## 6. Wait for provisioning
+
+Circuit provider status should read Provisioned and the AWS interconnect Available.
+
+## 7. Connect the circuit to the gateway
+
+```bash
+az network express-route show -g AzureResourceGroup -n Azure-AWS-Interconnect-Circuit --query id -o tsv
+```
+
+Put that ID in `azure/terraform.tfvars` as `interconnect_circuit_id`, then:
+
+```bash
+terraform apply
+```
+
+If Terraform rejects the circuit type, create the connection in the portal instead
+(circuit -> Settings -> Connections, type Multicloud Interconnect, name
+`express-route-interconnect-connection`, gateway `azure-virtual-network-gateway`, weight 0).
+
+## 8. Validate
+
+- AWS route table `AWS-VPC-Public-RT` shows `10.20.0.0/16` propagated via the VPG
+- Azure VM NIC effective routes show `10.10.0.0/16` via the virtual network gateway
+- From EC2: `ping <azure vm_private_ip>`; from Azure VM: `ping <ec2_private_ip>`
+
+## Clean up
+
+Delete the connection (`terraform destroy -target` is not needed: removing `interconnect_circuit_id` and applying does it),
+then delete the Azure circuit and the AWS interconnect in the portals, then
+`terraform destroy` in `azure/` and `aws/`. Interconnect and gateways bill while they exist.
+
+## Notes
+
+- VPG ASN is 64513 (DX gateway 64512) to avoid an ASN clash; change `vpg_asn` if you need the default.
+- Azure VM uses SSH key login. Set `TF_VAR_admin_password` if you also want password login.
+- State files contain sensitive values; keep them out of git (`.gitignore` included).
+- Not applied against a live account by me: run `terraform validate` and `plan` first.
