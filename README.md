@@ -25,13 +25,40 @@ so those two steps are manual. Re-check the provider changelogs before automatin
 
 - Terraform >= 1.5, Azure CLI, AWS CLI
 - An SSH key: `ssh-keygen -t ed25519`
-- AWS credentials configured (`aws configure` or `aws sso login`) and permission to create the above
+- AWS credentials configured (`aws configure` or `aws sso login`) in the **master account**
+- IAM role `TerraformDeploymentRole` (or custom) in **target account 774133226694** with trust policy allowing the master account to assume it
+
+### Cross-Account Role Setup
+
+The Terraform configuration uses two AWS providers:
+1. **Master account provider** - uses your configured AWS credentials (from `~/.aws/credentials`, `aws sso login`, or environment variables)
+2. **Target account provider** - assumes a role in account `774133226694` using the master account credentials
+
+**Required IAM trust policy in target account (774133226694):**
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Principal": {
+        "AWS": "arn:aws:iam::<MASTER_ACCOUNT_ID>:root"
+      },
+      "Action": "sts:AssumeRole",
+      "Condition": {}
+    }
+  ]
+}
+```
+
+Replace `<MASTER_ACCOUNT_ID>` with your master account ID.
 
 ## 1. Sign in to Azure with the CLI
 
 ```bash
 # Install: winget install Microsoft.AzureCLI   |  brew install azure-cli  |  see learn.microsoft.com/cli/azure/install-azure-cli
-az login                                   # opens a browser; use --use-device-code on a headless box
+az login
+az login --use-device-code                 # opens a browser; use --use-device-code on a headless box
 az account list --output table             # find the subscription you want
 az account set --subscription "<name-or-id>"
 az account show --query "{name:name, id:id, tenant:tenantId}" -o table
@@ -57,14 +84,19 @@ az vm list-skus --location eastus --size Standard_D2alds_v7 --zone -o table
 ## 2. Deploy AWS
 
 ```bash
-cd aws
-cp terraform.tfvars.example terraform.tfvars   # edit allowed_ssh_cidr
+cd aws-azure-interconnect/aws
+cp terraform.tfvars.example terraform.tfvars   # edit allowed_ssh_cidr and verify target_account_id
 terraform init
 terraform plan -out tfplan
 terraform apply tfplan
 ```
 
 Note the `dx_gateway_id` and `ec2_private_ip` outputs. The DX gateway association can take several minutes.
+
+The Terraform configuration will:
+1. Use your master account AWS credentials (from `~/.aws/credentials`, `aws sso login`, or environment variables)
+2. Assume the `TerraformDeploymentRole` role in target account `774133226694`
+3. Create all resources in the target account
 
 ## 3. Deploy Azure (start this early, the gateway takes 30-45 min)
 
