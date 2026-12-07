@@ -27,8 +27,9 @@ so those two steps are manual. Re-check the provider changelogs before automatin
 - An SSH key: `ssh-keygen -t ed25519`
 - AWS credentials configured (`aws configure` or `aws sso login`) in the **master account**
 - IAM role `TerraformDeploymentRole` (or custom) in **target account 774133226694** with trust policy allowing the master account to assume it
+- **Azure Service Principal** (e.g., "azure-devops-project") with Contributor role on the subscription
 
-### Cross-Account Role Setup
+### Cross-Account Role Setup (AWS)
 
 The Terraform configuration uses two AWS providers:
 1. **Master account provider** - uses your configured AWS credentials (from `~/.aws/credentials`, `aws sso login`, or environment variables)
@@ -53,29 +54,55 @@ The Terraform configuration uses two AWS providers:
 
 Replace `<MASTER_ACCOUNT_ID>` with your master account ID.
 
-## 1. Sign in to Azure with the CLI
+### Azure Service Principal Setup
 
+You have a Service Principal named **"azure-devops-project"**. You need its:
+- **App ID (Client ID)** - `az ad sp show --id <sp-name> --query appId -o tsv`
+- **Client Secret** - Created when you created the SP, or create new: `az ad sp credential reset --name <sp-name>`
+  ```sh
+  # or try this one to reset client secret
+  az ad app credential reset \
+  --id <name> \
+  --years 2
+  ```
+
+- **Tenant ID** - `az account show --query tenantId -o tsv`
+- **Subscription ID** - `az account show --query id -o tsv`
+
+**Required RBAC role:** Assign `Contributor` (or `Owner`) on the subscription:
 ```bash
-# Install: winget install Microsoft.AzureCLI   |  brew install azure-cli  |  see learn.microsoft.com/cli/azure/install-azure-cli
-az login
-az login --use-device-code                 # opens a browser; use --use-device-code on a headless box
-az account list --output table             # find the subscription you want
-az account set --subscription "<name-or-id>"
-az account show --query "{name:name, id:id, tenant:tenantId}" -o table
+az role assignment create --assignee <SP_APP_ID> --role Contributor --scope /subscriptions/<SUBSCRIPTION_ID>
 ```
 
-Terraform's azurerm 4.x needs the subscription ID. Export it for the session:
+## 1. Configure Azure Authentication (Service Principal)
 
+### Option A: Environment Variables (Recommended for CI/CD and production)
 ```bash
 # bash / zsh
-export ARM_SUBSCRIPTION_ID=$(az account show --query id -o tsv)
-```
-```powershell
-# PowerShell
-$env:ARM_SUBSCRIPTION_ID = (az account show --query id -o tsv)
+export ARM_CLIENT_ID="<your-sp-app-id>"
+export ARM_CLIENT_SECRET="<your-sp-secret>"
+export ARM_TENANT_ID="<your-tenant-id>"
+export ARM_SUBSCRIPTION_ID="<your-subscription-id>"
 ```
 
-Check the VM size exists in your zone (otherwise change `vm_size`):
+### Option B: Azure CLI (for local development)
+```bash
+az login --service-principal -u <SP_APP_ID> -p <SP_SECRET> --tenant <TENANT_ID>
+# Then Terraform will use the Azure CLI credentials automatically
+```
+
+### Option C: terraform.tfvars (NOT recommended for secrets in production)
+Edit `azure/terraform.tfvars`:
+```hcl
+subscription_id = "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+client_id       = "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+client_secret   = "your-sp-secret"
+tenant_id       = "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+```
+
+## 2. Verify VM Size Availability
+
+Check the VM size exists in your zone (otherwise change `vm_size` in tfvars):
 
 ```bash
 az vm list-skus --location eastus --size Standard_D2alds_v7 --zone -o table
@@ -107,6 +134,11 @@ terraform init
 terraform plan -out tfplan
 terraform apply tfplan
 ```
+
+**Authentication note:** The Azure provider will automatically use:
+1. Environment variables (`ARM_CLIENT_ID`, `ARM_CLIENT_SECRET`, `ARM_TENANT_ID`, `ARM_SUBSCRIPTION_ID`) if set
+2. Azure CLI credentials if logged in with `az login --service-principal`
+3. Variables from `terraform.tfvars` if configured
 
 ## 4. AWS: create the Interconnect (console)
 

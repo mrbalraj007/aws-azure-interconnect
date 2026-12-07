@@ -1,7 +1,56 @@
-# Copy to terraform.tfvars and edit
-allowed_ssh_cidr    = "203.0.113.10/32" # your public IP
-ssh_public_key_path = "~/.ssh/id_ed25519.pub"
-# subscription_id   = "00000000-0000-0000-0000-000000000000"  # or export ARM_SUBSCRIPTION_ID
+# Azure configuration for AWS-Azure Interconnect
+# Copy this file to terraform.tfvars and edit the values
 
-# Step 7 only, after the circuit exists:
-# interconnect_circuit_id = "/subscriptions/<sub-id>/resourceGroups/AzureResourceGroup/providers/Microsoft.Network/expressRouteCircuits/Azure-AWS-Interconnect-Circuit"
+# ===================================================================
+# Authentication - Use your Service Principal "azure-devops-project"
+# ===================================================================
+# Option 1: Set via environment variables (recommended for CI/CD)
+#   export ARM_CLIENT_ID="<your-sp-app-id>"
+#   export ARM_CLIENT_SECRET="<your-sp-secret>"
+#   export ARM_TENANT_ID="<your-tenant-id>"
+#   export ARM_SUBSCRIPTION_ID="<your-subscription-id>"
+#
+# Option 2: Set in this file (NOT recommended for production - use env vars)
+# subscription_id = "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+# client_id       = "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+# client_secret   = "your-sp-secret"
+# tenant_id       = "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+
+# ===================================================================
+# Resource Configuration
+# ===================================================================
+location               = "eastus"
+resource_group_name    = "AzureResourceGroup"
+
+# VNet configuration (must match AWS side for interconnect)
+vnet_cidr              = "10.20.0.0/16"
+workload_subnet_cidr   = "10.20.0.0/24"
+gateway_subnet_cidr    = "10.20.255.0/27"
+
+# AWS VPC CIDR (for NSG rule allowing ICMP from AWS)
+aws_vpc_cidr           = "10.10.0.0/16"
+
+# VM configuration
+vm_size                = "Standard_D2alds_v7"  # Verify availability in your region/zone
+vm_zone                = "1"
+admin_username         = "virtualadmin"
+ssh_public_key_path    = "~/.ssh/id_ed25519.pub"
+
+# Optional: Set admin_password for password login (use TF_VAR_admin_password env var)
+# admin_password = null
+
+# SSH access - REPLACE WITH YOUR IP
+allowed_ssh_cidr       = "203.0.113.10/32"
+
+# ExpressRoute gateway SKU (ErGw1AZ is zone-redundant)
+er_gateway_sku         = "ErGw1AZ"
+
+# Interconnect circuit ID (set after creating circuit in Azure portal, see README step 7)
+# interconnect_circuit_id = "/subscriptions/.../providers/Microsoft.Network/expressRouteCircuits/Azure-AWS-Interconnect-Circuit"
+
+# Tags
+tags = {
+  Project     = "aws-azure-interconnect"
+  ManagedBy   = "terraform"
+  Environment = "lab"
+}
