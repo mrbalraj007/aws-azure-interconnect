@@ -4,6 +4,34 @@ variable "subscription_id" {
   default     = null
 }
 
+# Service Principal Authentication
+# Use the "azure-devops-project" Service Principal for authentication
+# Set these variables OR use environment variables:
+#   ARM_CLIENT_ID       = Service Principal App ID (client ID)
+#   ARM_CLIENT_SECRET   = Service Principal password/secret
+#   ARM_TENANT_ID       = Azure AD tenant ID
+#   ARM_SUBSCRIPTION_ID = Azure subscription ID
+variable "client_id" {
+  description = "Service Principal App ID (client ID). Leave null to use ARM_CLIENT_ID env var."
+  type        = string
+  default     = null
+  sensitive   = true
+}
+
+variable "client_secret" {
+  description = "Service Principal password/secret. Leave null to use ARM_CLIENT_SECRET env var."
+  type        = string
+  default     = null
+  sensitive   = true
+}
+
+variable "tenant_id" {
+  description = "Azure AD tenant ID. Leave null to use ARM_TENANT_ID env var."
+  type        = string
+  default     = null
+  sensitive   = true
+}
+
 variable "location" {
   type    = string
   default = "eastus"

@@ -4,6 +4,31 @@ variable "aws_region" {
   default     = "us-east-1"
 }
 
+# Target account role assumption configuration
+variable "target_account_id" {
+  description = "AWS account ID to assume role in (e.g., 774133226694)"
+  type        = string
+  default     = "774133226694"
+}
+
+variable "target_role_name" {
+  description = "Name of the IAM role to assume in the target account"
+  type        = string
+  default     = "TerraformDeploymentRole"
+}
+
+variable "target_role_arn" {
+  description = "Full ARN of the IAM role to assume in the target account. Overrides target_account_id and target_role_name if set."
+  type        = string
+  default     = ""
+}
+
+variable "target_role_session_name" {
+  description = "Session name for the assumed role"
+  type        = string
+  default     = "terraform-interconnect"
+}
+
 variable "vpc_cidr" {
   type    = string
   default = "10.10.0.0/16"

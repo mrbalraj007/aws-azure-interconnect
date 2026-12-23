@@ -136,16 +136,6 @@ resource "azurerm_linux_virtual_machine" "vm" {
 # ---------------------------------------------------------------
 # ExpressRoute virtual network gateway (takes roughly 30-45 minutes)
 # ---------------------------------------------------------------
-resource "azurerm_public_ip" "er_gateway" {
-  name                = "azure-er-gateway-pip"
-  resource_group_name = azurerm_resource_group.main.name
-  location            = azurerm_resource_group.main.location
-  allocation_method   = "Static"
-  sku                 = "Standard"
-  zones               = local.gateway_is_zonal ? ["1", "2", "3"] : null
-  tags                = var.tags
-}
-
 resource "azurerm_virtual_network_gateway" "er" {
   name                = "azure-virtual-network-gateway"
   resource_group_name = azurerm_resource_group.main.name
@@ -156,7 +146,6 @@ resource "azurerm_virtual_network_gateway" "er" {
 
   ip_configuration {
     name                          = "default"
-    public_ip_address_id          = azurerm_public_ip.er_gateway.id
     private_ip_address_allocation = "Dynamic"
     subnet_id                     = azurerm_subnet.gateway.id
   }

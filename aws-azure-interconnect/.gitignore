@@ -1,6 +1,48 @@
-.terraform/
+# Terraform
 *.tfstate
 *.tfstate.*
+*.tfvars
+*.tfvars.json
+.terraform/
 terraform.tfvars
+terraform.tfvars.json
+*.auto.tfvars
+*.auto.tfvars.json
+terraform.tfvars
+backend.hcl
+.terraform/
+*.tfstate*
+.terraform.lock.hcl
+.terraform.lock.hcl
+*.terraform.lock.hcl
+*.*.lock.hcl
+.claude
+*.claude/
+!*.tfvars.example
+tfplan
 *.tfplan
 crash.log
+
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+terraform.log
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+
+# Azure
+azure.json

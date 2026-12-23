@@ -1,0 +1,39 @@
+# AWS Config Example for Cross-Account Role Assumption
+# Copy relevant sections to ~/.aws/config
+
+# Master account profile (default or named profile)
+# This profile uses your actual AWS credentials (access keys, SSO, etc.)
+[profile master]
+region = us-east-1
+output = json
+
+# Target account profile - assumes role in account 774133226694
+# Uses the master profile as the source for credentials
+[profile target-account]
+role_arn = arn:aws:iam::774133226694:role/TerraformDeploymentRole
+source_profile = master
+role_session_name = terraform-interconnect
+region = us-east-1
+output = json
+
+# Alternative: If you have multiple roles in the target account
+# [profile target-account-readonly]
+# role_arn = arn:aws:iam::774133226694:role/ReadOnlyRole
+# source_profile = master
+# role_session_name = terraform-readonly
+# region = us-east-1
+# output = json
+
+# Example ~/.aws/credentials for master account (if using access keys)
+# [master]
+# aws_access_key_id = YOUR_ACCESS_KEY
+# aws_secret_access_key = YOUR_SECRET_KEY
+
+# If using AWS SSO:
+# [profile master]
+# sso_start_url = https://your-company.awsapps.com/start
+# sso_region = us-east-1
+# sso_account_id = 123456789012  # Your master account ID
+# sso_role_name = AdministratorAccess
+# region = us-east-1
+# output = json
