@@ -30,7 +30,7 @@ flowchart LR
     end
     
     subgraph Azure["☁️ Azure (East US)"]
-        RG(("Resource Group\nAzureResourceGroup"))
+        RG(("Resource Group\nAWS-Azure-Multi-Setup"))
         VNET(("VNet\n10.20.0.0/16"))
         WSUB(("Workload Subnet\n10.20.0.0/24"))
         GSUB(("GatewaySubnet\n10.20.255.0/27"))
