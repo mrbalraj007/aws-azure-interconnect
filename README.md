@@ -104,7 +104,7 @@ flowchart LR
                               │
                               ▼
 ┌─────────────────────────────────────────────────────────────┐
-│  Target Account (774133226694)                              │
+│  Target Account (xxx13322xxxx)                              │
 │  ├── IAM Role: TerraformDeploymentRole                      │
 │  ├── Permissions: AdministratorAccess                       │
 │  └── Trust Policy: Allows master account to assume          │
@@ -355,7 +355,7 @@ aws-azure-interconnect/
 | Variable | Default | Description |
 |----------|---------|-------------|
 | `aws_region` | `us-east-1` | AWS region (Interconnect supported: us-east-1, ap-southeast-2, eu-central-1) |
-| `target_account_id` | `774133226694` | Target AWS account ID |
+| `target_account_id` | `xxx13322xxxx` | Target AWS account ID |
 | `target_role_name` | `TerraformDeploymentRole` | IAM role to assume |
 | `vpc_cidr` | `10.10.0.0/16` | VPC CIDR block |
 | `public_subnet_cidr` | `10.10.0.0/24` | Public subnet CIDR |
