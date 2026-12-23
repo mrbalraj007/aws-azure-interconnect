@@ -125,6 +125,55 @@ flowchart LR
 
 ### 🔐 Azure Setup (Service Principal)
 
+#### Option A: Environment Variables (Recommended for CI/CD and production)
+```bash
+# bash / zsh
+export ARM_CLIENT_ID="<your-sp-app-id>"
+export ARM_CLIENT_SECRET="<your-sp-secret>"
+export ARM_TENANT_ID="<your-tenant-id>"
+export ARM_SUBSCRIPTION_ID="<your-subscription-id>"
+```
+```sh
+cd aws
+cp terraform.tfvars.example terraform.tfvars  # Edit: allowed_ssh_cidr
+terraform init
+terraform plan -out tfplan
+terraform apply tfplan
+```
+
+#### Option B: Azure CLI (for local development)
+**Outputs to save:**
+- `dx_gateway_id` → Use when creating AWS Interconnect
+- `ec2_private_ip` → Ping target from Azure VM
+
+#### 3️⃣ Deploy Azure Infrastructure (Start Early ⏱️ 30-45 min)
+
+```bash
+az login --service-principal -u <SP_APP_ID> -p <SP_SECRET> --tenant <TENANT_ID>
+# Then Terraform will use the Azure CLI credentials automatically
+```
+```sh
+cd ../azure
+cp terraform.tfvars.example terraform.tfvars  # Edit: allowed_ssh_cidr
+terraform init
+terraform plan -out tfplan
+terraform apply tfplan
+```
+
+#### Option C: terraform.tfvars (NOT recommended for secrets in production)
+Edit `azure/terraform.tfvars`:
+```hcl
+subscription_id = "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+client_id       = "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+client_secret   = "your-sp-secret"
+tenant_id       = "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+```
+**Outputs to save:**
+- `vm_private_ip` → Ping target from AWS EC2
+- `er_gateway_id` → Reference for circuit connection
+
+<!--
+
 ```bash
 # Create or use existing SP: "azure-devops-project"
 SP_NAME="azure-devops-project"
@@ -141,6 +190,7 @@ az role assignment create \
   --role Contributor \
   --scope /subscriptions/$ARM_SUBSCRIPTION_ID
 ```
+-->
 
 ---
 
@@ -149,7 +199,7 @@ az role assignment create \
 ### 1️⃣ Clone & Configure
 
 ```bash
-git clone https://github.com/dc-ops/aws-azure-interconnect.git
+git clone https://github.com/mrbalraj007/aws-azure-interconnect
 cd aws-azure-interconnect/aws-azure-interconnect
 ```
 
