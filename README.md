@@ -375,8 +375,8 @@ MIT License — See [LICENSE](LICENSE) for details.
 
 **Built with ❤️ using Terraform**
 
-[![GitHub Stars](https://img.shields.io/github/stars/dc-ops/aws-azure-interconnect?style=social)](https://github.com/dc-ops/aws-azure-interconnect)
-[![GitHub Forks](https://img.shields.io/github/forks/dc-ops/aws-azure-interconnect?style=social)](https://github.com/dc-ops/aws-azure-interconnect/fork)
-[![GitHub Issues](https://img.shields.io/github/issues/dc-ops/aws-azure-interconnect)](https://github.com/dc-ops/aws-azure-interconnect/issues)
+[![GitHub Stars](https://img.shields.io/github/stars/mrbalraj007/aws-azure-interconnect?style=social)](https://github.com/mrbalraj007/aws-azure-interconnect)
+[![GitHub Forks](https://img.shields.io/github/forks/mrbalraj007/aws-azure-interconnect?style=social)](https://github.com/mrbalraj007/aws-azure-interconnect/fork)
+[![GitHub Issues](https://img.shields.io/github/issues/mrbalraj007/aws-azure-interconnect)](https://github.com/mrbalraj007/aws-azure-interconnect/issues)
 
 </div>
