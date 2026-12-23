@@ -398,6 +398,7 @@ aws-azure-interconnect/
 
 ## 📚 References
 
+- [Youtube --> AWS and Azure Mulicloud Interconnect - Architecture and Hands-on Lab](https://www.youtube.com/watch?v=r6KkEAAAH4U)
 - [AWS Direct Connect Multicloud Interconnect](https://docs.aws.amazon.com/directconnect/latest/UserGuide/interconnect-multicloud.html)
 - [Azure ExpressRoute Multicloud Interconnect](https://learn.microsoft.com/azure/expressroute/expressroute-multicloud-interconnect)
 - [Terraform AWS Provider](https://registry.terraform.io/providers/hashicorp/aws/latest/docs)
